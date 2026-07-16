@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Donate - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/get-involved" class="text-decoration-none">Get Involved</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Donate</li>
+        </ol>
+    </nav>
+    
+    <div class="row gy-5 justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h1 class="display-5 fw-bold mb-4">Support Our Mission</h1>
+            <p class="lead text-muted mb-5">
+                Your generous donation helps us provide food, shelter, and medical care to animals in need while they wait for their forever homes.
+            </p>
+            
+            <div class="card border-0 shadow-lg text-start rounded-4 overflow-hidden">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold mb-4">Make a Donation via UPI</h4>
+                    
+                    <div class="row">
+                        <!-- UPI QR Code Section -->
+                        <div class="col-md-5 d-flex flex-column align-items-center justify-content-center border-end pe-md-4 mb-4 mb-md-0">
+                            <div class="p-3 bg-light rounded-4 mb-3">
+                                <!-- Dummy QR Code -->
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=pawsandhearts@upi&pn=Paws%20And%20Hearts" alt="UPI QR Code" class="img-fluid rounded">
+                            </div>
+                            <p class="text-muted small text-center mb-1">Scan with any UPI App</p>
+                            <p class="fw-bold mb-0">UPI ID: pawsandhearts@upi</p>
+                        </div>
+                        
+                        <!-- Donation Form -->
+                        <div class="col-md-7 ps-md-4">
+                            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you for your generous donation! We are verifying your transaction.');">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Select Amount</label>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <input type="radio" class="btn-check" name="amount" id="amt1" value="500" checked>
+                                        <label class="btn btn-outline-primary px-3 py-2 fw-bold rounded-pill" for="amt1">₹500</label>
+
+                                        <input type="radio" class="btn-check" name="amount" id="amt2" value="1000">
+                                        <label class="btn btn-outline-primary px-3 py-2 fw-bold rounded-pill" for="amt2">₹1,000</label>
+
+                                        <input type="radio" class="btn-check" name="amount" id="amt3" value="2500">
+                                        <label class="btn btn-outline-primary px-3 py-2 fw-bold rounded-pill" for="amt3">₹2,500</label>
+
+                                        <input type="radio" class="btn-check" name="amount" id="amt4" value="5000">
+                                        <label class="btn btn-outline-primary px-3 py-2 fw-bold rounded-pill" for="amt4">₹5,000</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Custom Amount</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white text-muted">₹</span>
+                                        <input type="number" class="form-control" name="custom_amount" min="1" placeholder="Enter amount">
+                                    </div>
+                                </div>
+                                
+                                <hr class="my-4">
+                                
+                                <h5 class="fw-bold mb-3">Confirm Payment</h5>
+                                <p class="small text-muted mb-3">After making the payment using the QR code, please enter the 12-digit UPI transaction ID below.</p>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">UPI Transaction ID <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" placeholder="e.g., 312345678901" pattern="\d{12}" title="Please enter a valid 12-digit UPI Transaction ID" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold fs-5">Submit Donation</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

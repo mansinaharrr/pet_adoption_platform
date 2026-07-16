@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5 border-bottom pb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Welcome back, {{ user.first_name }}!</h2>
+            <p class="text-muted mb-0">Manage your adoption requests and volunteer applications.</p>
+        </div>
+        <a href="/pets" class="btn btn-primary rounded-pill px-4">Find a Pet</a>
+    </div>
+
+    <div class="row gy-4">
+        <div class="col-lg-8">
+            <!-- Adoption Requests -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0">My Adoption Requests</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if adoption_requests %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Pet</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th class="pe-4 text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for req in adoption_requests %}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                {% if req.pet.image %}
+                                                    <img src="{{ req.pet.image }}" class="rounded-circle me-3" style="width: 40px; height: 40px; object-fit: cover;">
+                                                {% else %}
+                                                    <div class="bg-secondary rounded-circle me-3 d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                                                        <i class="fa-solid fa-paw"></i>
+                                                    </div>
+                                                {% endif %}
+                                                <div>
+                                                    <div class="fw-bold">{{ req.pet.name }}</div>
+                                                    <div class="text-muted small">{{ req.pet.species }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ req.created_at.strftime('%b %d, %Y') }}</td>
+                                        <td>
+                                            {% if req.status == 'approved' %}
+                                                <span class="badge bg-success">Approved</span>
+                                            {% elif req.status == 'rejected' %}
+                                                <span class="badge bg-danger">Rejected</span>
+                                            {% else %}
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="pe-4 text-end">
+                                            <a href="/pets/{{ req.pet.id }}" class="btn btn-sm btn-outline-secondary rounded-pill">View Pet</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="p-5 text-center">
+                            <div class="text-muted mb-3"><i class="fa-regular fa-folder-open fs-1"></i></div>
+                            <h6>No adoption requests yet.</h6>
+                            <p class="text-muted small">When you request to adopt a pet, it will appear here.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Volunteer Applications -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0">Volunteer Applications</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% if volunteer_applications %}
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Role</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for app in volunteer_applications %}
+                                    <tr>
+                                        <td class="ps-4 fw-500">{{ app.opportunity }}</td>
+                                        <td>
+                                            {% if app.status == 'approved' %}
+                                                <span class="badge bg-success">Approved</span>
+                                            {% elif app.status == 'rejected' %}
+                                                <span class="badge bg-danger">Rejected</span>
+                                            {% else %}
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="p-5 text-center">
+                            <div class="text-muted mb-3"><i class="fa-solid fa-hand-holding-heart fs-1"></i></div>
+                            <h6>No volunteer applications yet.</h6>
+                            <p class="text-muted small">Interested in helping out? Apply to become a volunteer.</p>
+                            <a href="/get-involved/volunteer" class="btn btn-sm btn-outline-primary mt-2 rounded-pill">Volunteer Now</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Profile Info -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 50px; height: 50px; font-size: 1.25rem; font-weight: bold;">
+                            {{ user.first_name[0] }}{{ user.last_name[0] }}
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ user.first_name }} {{ user.last_name }}</h5>
+                            <div class="text-muted small">Member since {{ user.created_at.strftime('%Y') }}</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="fa-regular fa-envelope text-muted me-2 w-20"></i> {{ user.email }}</li>
+                        {% if user.phone %}
+                        <li class="mb-2"><i class="fa-solid fa-phone text-muted me-2 w-20"></i> {{ user.phone }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

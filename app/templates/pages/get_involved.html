@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Get Involved - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Get Involved</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+            There are many ways to support our mission of finding forever homes for pets in need. 
+            Whether you have time, skills, or resources to share, we appreciate your help.
+        </p>
+    </div>
+    
+    <div class="row gy-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="mb-4">
+                    <i class="fa-solid fa-hand-holding-heart text-primary" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="fw-bold mb-3">Volunteer</h3>
+                <p class="text-muted mb-4">
+                    Join our team of dedicated volunteers. Help at our partner rescue centers, foster a pet, or assist at adoption events.
+                </p>
+                <a href="/get-involved/volunteer" class="btn btn-outline-primary rounded-pill mt-auto">Learn More</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="mb-4">
+                    <i class="fa-solid fa-hand-holding-dollar text-primary" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="fw-bold mb-3">Donate</h3>
+                <p class="text-muted mb-4">
+                    Your financial contribution goes directly to providing medical care, food, and shelter for animals waiting for adoption.
+                </p>
+                <a href="/get-involved/donate" class="btn btn-outline-primary rounded-pill mt-auto">Make a Donation</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="mb-4">
+                    <i class="fa-solid fa-calendar-star text-primary" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="fw-bold mb-3">Events</h3>
+                <p class="text-muted mb-4">
+                    Attend our local community events and fundraisers. Meet our team, our adoptable pets, and connect with other animal lovers.
+                </p>
+                <a href="/get-involved/events" class="btn btn-outline-primary rounded-pill mt-auto">View Upcoming Events</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

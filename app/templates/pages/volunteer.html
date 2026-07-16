@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Volunteer - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/get-involved" class="text-decoration-none">Get Involved</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Volunteer</li>
+        </ol>
+    </nav>
+    
+    <div class="row gy-5">
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold mb-4">Become a Volunteer</h1>
+            <p class="lead text-muted mb-4">
+                Volunteers are the backbone of our organization. We rely on compassionate individuals like you to help us provide love, care, and homes for our furry friends.
+            </p>
+            
+            <h4 class="fw-bold mb-3">Volunteer Opportunities</h4>
+            <div class="mb-4">
+                <div class="d-flex mb-3">
+                    <i class="fa-solid fa-check text-success mt-1 me-2"></i>
+                    <div>
+                        <strong class="d-block">Dog Walker / Animal Socializer</strong>
+                        <span class="text-muted small">Spend time playing, walking, and socializing with animals to keep them happy and adoptable.</span>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <i class="fa-solid fa-check text-success mt-1 me-2"></i>
+                    <div>
+                        <strong class="d-block">Foster Parent</strong>
+                        <span class="text-muted small">Provide a temporary loving home for animals recovering from surgery or too young for the shelter environment.</span>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <i class="fa-solid fa-check text-success mt-1 me-2"></i>
+                    <div>
+                        <strong class="d-block">Event Assistant</strong>
+                        <span class="text-muted small">Help coordinate, setup, and run our community outreach and adoption events.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h4 class="fw-bold mb-4">Volunteer Application</h4>
+                    
+                    {% if user %}
+                        <form action="/volunteer" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Which opportunity interests you most?</label>
+                                <select class="form-select" name="opportunity" required>
+                                    <option value="" disabled selected>Select an option...</option>
+                                    <option value="Dog Walker / Animal Socializer">Dog Walker / Animal Socializer</option>
+                                    <option value="Foster Parent">Foster Parent</option>
+                                    <option value="Event Assistant">Event Assistant</option>
+                                    <option value="Administrative Support">Administrative Support</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Why do you want to volunteer with us?</label>
+                                <textarea class="form-control" name="motivation" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Previous experience with animals (Optional)</label>
+                                <textarea class="form-control" name="experience" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold">Submit Application</button>
+                        </form>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fa-solid fa-circle-user fs-1 text-muted mb-3"></i>
+                            <h5>Sign in to Apply</h5>
+                            <p class="text-muted mb-4">You need an account to submit a volunteer application.</p>
+                            <a href="/login" class="btn btn-outline-primary rounded-pill px-4">Login</a>
+                            <a href="/register" class="btn btn-primary rounded-pill px-4 ms-2">Create Account</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

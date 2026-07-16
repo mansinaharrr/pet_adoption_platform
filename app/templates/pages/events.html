@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Events - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/get-involved" class="text-decoration-none">Get Involved</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Events</li>
+        </ol>
+    </nav>
+    
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Upcoming Chennai Events</h1>
+        <p class="text-muted lead mx-auto" style="max-width: 600px;">
+            Join us across Chennai! Meet adoptable pets, participate in health camps, and connect with other animal welfare volunteers.
+        </p>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Event Item 1 -->
+            <div class="card border-0 shadow-sm mb-4 overflow-hidden rounded-4">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-primary text-white d-flex flex-column justify-content-center align-items-center p-4">
+                        <span class="fs-5 text-uppercase opacity-75">August</span>
+                        <span class="display-3 fw-bold mb-0">15</span>
+                        <span class="fs-5 mt-2">Sunday, 4:00 PM</span>
+                    </div>
+                    <div class="col-md-8 p-4">
+                        <h4 class="fw-bold mb-2">Sunday Adoption Drive</h4>
+                        <p class="text-muted mb-3"><i class="fa-solid fa-location-dot me-2"></i> Besant Nagar Beach</p>
+                        <p class="text-muted mb-4">
+                            Join us for our biggest seaside adoption event! Over 30 rescued Indie puppies and cats will be looking for their forever homes. The sea breeze and friendly environment make it the perfect place to meet your new companion.
+                        </p>
+                        <p class="small fw-bold text-primary mb-3">Expected Attendance: 200+ people</p>
+                        <button class="btn btn-outline-primary rounded-pill px-4">Register Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Item 2 -->
+            <div class="card border-0 shadow-sm mb-4 overflow-hidden rounded-4">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-primary text-white d-flex flex-column justify-content-center align-items-center p-4">
+                        <span class="fs-5 text-uppercase opacity-75">August</span>
+                        <span class="display-3 fw-bold mb-0">22</span>
+                        <span class="fs-5 mt-2">Saturday, 9:00 AM</span>
+                    </div>
+                    <div class="col-md-8 p-4">
+                        <h4 class="fw-bold mb-2">Blue Cross Adoption Camp</h4>
+                        <p class="text-muted mb-3"><i class="fa-solid fa-location-dot me-2"></i> Blue Cross of India, Guindy</p>
+                        <p class="text-muted mb-4">
+                            Visit the Guindy shelter for a guided tour and adoption camp. Meet adult dogs, senior cats, and learn about the rehabilitation process from experienced volunteers.
+                        </p>
+                        <p class="small fw-bold text-primary mb-3">Expected Attendance: 150 people</p>
+                        <button class="btn btn-outline-primary rounded-pill px-4">Register Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Item 3 -->
+            <div class="card border-0 shadow-sm mb-4 overflow-hidden rounded-4">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-secondary text-white d-flex flex-column justify-content-center align-items-center p-4">
+                        <span class="fs-5 text-uppercase opacity-75">September</span>
+                        <span class="display-3 fw-bold mb-0">05</span>
+                        <span class="fs-5 mt-2">Sunday, 10:00 AM</span>
+                    </div>
+                    <div class="col-md-8 p-4">
+                        <h4 class="fw-bold mb-2">Pet Health Camp</h4>
+                        <p class="text-muted mb-3"><i class="fa-solid fa-location-dot me-2"></i> Anna Nagar Tower Park</p>
+                        <p class="text-muted mb-4">
+                            A free check-up camp for street animals and adopted pets. Get advice on tick prevention, summer care, and vaccinations from local veterinarians.
+                        </p>
+                        <p class="small fw-bold text-secondary mb-3">Expected Attendance: 300+ people</p>
+                        <button class="btn btn-outline-secondary rounded-pill px-4">Register Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Item 4 -->
+            <div class="card border-0 shadow-sm mb-4 overflow-hidden rounded-4">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-primary text-white d-flex flex-column justify-content-center align-items-center p-4">
+                        <span class="fs-5 text-uppercase opacity-75">September</span>
+                        <span class="display-3 fw-bold mb-0">12</span>
+                        <span class="fs-5 mt-2">Saturday, 8:00 AM</span>
+                    </div>
+                    <div class="col-md-8 p-4">
+                        <h4 class="fw-bold mb-2">Weekend Volunteer Drive</h4>
+                        <p class="text-muted mb-3"><i class="fa-solid fa-location-dot me-2"></i> BMAD, Besant Nagar</p>
+                        <p class="text-muted mb-4">
+                            Help clean enclosures, walk recovering dogs, and assist with feeding at the BMAD shelter. A great way for students and young professionals to give back on the weekend.
+                        </p>
+                        <p class="small fw-bold text-primary mb-3">Expected Attendance: 50 volunteers (Limited Capacity)</p>
+                        <button class="btn btn-outline-primary rounded-pill px-4">Register Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Item 5 -->
+            <div class="card border-0 shadow-sm overflow-hidden rounded-4">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-secondary text-white d-flex flex-column justify-content-center align-items-center p-4">
+                        <span class="fs-5 text-uppercase opacity-75">October</span>
+                        <span class="display-3 fw-bold mb-0">02</span>
+                        <span class="fs-5 mt-2">Sunday, 6:00 AM</span>
+                    </div>
+                    <div class="col-md-8 p-4">
+                        <h4 class="fw-bold mb-2">Animal Awareness Walk</h4>
+                        <p class="text-muted mb-3"><i class="fa-solid fa-location-dot me-2"></i> Marina Beach (Starting at Light House)</p>
+                        <p class="text-muted mb-4">
+                            A peaceful 3km morning walk along Marina Beach to raise awareness about animal cruelty laws and promote indie dog adoptions.
+                        </p>
+                        <p class="small fw-bold text-secondary mb-3">Expected Attendance: 500+ people</p>
+                        <button class="btn btn-outline-secondary rounded-pill px-4">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

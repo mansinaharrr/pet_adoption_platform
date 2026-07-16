@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ center.name }} - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/rescue-centers" class="text-decoration-none">Rescue Centers</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ center.name }}</li>
+        </ol>
+    </nav>
+    
+    <div class="row gy-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3">{{ center.name }}</h1>
+            <p class="text-muted fs-5 mb-4"><i class="fa-solid fa-location-dot me-2"></i>{{ center.address }}, {{ center.city }}, {{ center.state }}</p>
+            
+            {% if center.image %}
+                <img src="{{ center.image }}" class="img-fluid rounded-4 shadow-sm w-100 mb-5" style="max-height: 400px; object-fit: cover;" alt="{{ center.name }}">
+            {% endif %}
+            
+            <h4 class="fw-bold mb-3">About Us</h4>
+            <div class="text-muted lh-lg mb-5">
+                {{ center.description or 'Information not provided.' }}
+            </div>
+            
+            <h4 class="fw-bold mb-4">Available Pets ({{ pets|length }})</h4>
+            <div class="row gy-4">
+                {% for pet in pets %}
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        {% if pet.image %}
+                            <img src="{{ pet.image }}" class="card-img-top" style="height: 180px;" alt="{{ pet.name }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x200?text={{ pet.name }}" class="card-img-top" style="height: 180px;" alt="Placeholder">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">{{ pet.name }}</h6>
+                            <p class="text-muted small mb-3">{{ pet.breed or 'Mixed' }} • {{ pet.age }} yrs</p>
+                            <a href="/pets/{{ pet.id }}" class="btn btn-outline-primary btn-sm w-100 rounded-pill">View</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center py-4 bg-light rounded border">
+                    <p class="text-muted mb-0">No pets available at the moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 100px;">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4">Contact Information</h5>
+                    
+                    <ul class="list-unstyled mb-0">
+                        {% if center.phone %}
+                        <li class="d-flex mb-3">
+                            <i class="fa-solid fa-phone text-primary mt-1 me-3 fs-5"></i>
+                            <div>
+                                <div class="text-muted small">Phone</div>
+                                <div>{{ center.phone }}</div>
+                            </div>
+                        </li>
+                        {% endif %}
+                        
+                        {% if center.email %}
+                        <li class="d-flex mb-3">
+                            <i class="fa-solid fa-envelope text-primary mt-1 me-3 fs-5"></i>
+                            <div>
+                                <div class="text-muted small">Email</div>
+                                <div><a href="mailto:{{ center.email }}" class="text-decoration-none">{{ center.email }}</a></div>
+                            </div>
+                        </li>
+                        {% endif %}
+                        
+                        {% if center.website %}
+                        <li class="d-flex mb-3">
+                            <i class="fa-solid fa-globe text-primary mt-1 me-3 fs-5"></i>
+                            <div>
+                                <div class="text-muted small">Website</div>
+                                <div><a href="{{ center.website }}" target="_blank" class="text-decoration-none">Visit Website</a></div>
+                            </div>
+                        </li>
+                        {% endif %}
+                        
+                        <li class="d-flex">
+                            <i class="fa-solid fa-map-location-dot text-primary mt-1 me-3 fs-5"></i>
+                            <div>
+                                <div class="text-muted small">Address</div>
+                                <div>
+                                    {{ center.address }}<br>
+                                    {{ center.city }}, {{ center.state }}
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

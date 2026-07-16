@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Resources - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Pet Parent Resources</h1>
+        <p class="text-muted lead mx-auto" style="max-width: 700px;">
+            Everything you need to know about adopting, raising, and caring for a pet in Chennai.
+        </p>
+    </div>
+
+    <!-- 1. Adoption Guide Section -->
+    <section class="mb-5 border-bottom pb-5">
+        <h2 class="fw-bold mb-4 text-primary">Adoption Guide</h2>
+        <div class="row gy-4">
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-card p-4">
+                    <h4 class="fw-bold mb-3">Preparing Your Home</h4>
+                    <p class="text-muted mb-0">Before bringing your new pet home, ensure all toxic plants are removed, open balconies are secured with safety nets (especially for cats), and a quiet safe space is set up.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-card p-4">
+                    <h4 class="fw-bold mb-3">Apartment Living in Chennai</h4>
+                    <p class="text-muted mb-0">Understand society rules regarding pets. Indies make excellent apartment dogs because they are low maintenance, adaptable, and naturally clean.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-card p-4">
+                    <h4 class="fw-bold mb-3">First Veterinary Visit</h4>
+                    <p class="text-muted mb-0">Take your adopted pet to a trusted local vet within the first week. Discuss deworming, vaccination schedules, and a general health check.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 hover-card p-4">
+                    <h4 class="fw-bold mb-3">Introducing Pets to Family</h4>
+                    <p class="text-muted mb-0">Go slow. Let the pet explore at their own pace. Teach young children to be gentle and avoid overwhelming the new arrival during the first 48 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Pet Care Basics Section -->
+    <section class="mb-5 border-bottom pb-5">
+        <h2 class="fw-bold mb-4 text-primary">Pet Care Basics</h2>
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <div class="card h-100 border rounded-4">
+                    <div class="card-body p-4">
+                        <div class="text-primary fs-3 mb-3"><i class="fa-solid fa-sun"></i></div>
+                        <h5 class="fw-bold">Chennai Summers</h5>
+                        <p class="text-muted small">Walk dogs early morning or late evening to prevent burnt paws. Ensure unlimited access to fresh, cool water.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border rounded-4">
+                    <div class="card-body p-4">
+                        <div class="text-primary fs-3 mb-3"><i class="fa-solid fa-bowl-food"></i></div>
+                        <h5 class="fw-bold">Feeding Schedules</h5>
+                        <p class="text-muted small">Stick to regular meal times. Consult your vet for the right diet, especially if feeding home-cooked food like rice and chicken.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border rounded-4">
+                    <div class="card-body p-4">
+                        <div class="text-primary fs-3 mb-3"><i class="fa-solid fa-bug"></i></div>
+                        <h5 class="fw-bold">Tick Prevention</h5>
+                        <p class="text-muted small">Ticks are prevalent in humid weather. Use vet-approved spot-on treatments and check your pet after walks in parks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/resources/pet-care" class="btn btn-primary rounded-pill px-4">Read the Full Pet Care Guide</a>
+        </div>
+    </section>
+
+    <!-- 3. Success Stories Teaser -->
+    <section class="mb-5 border-bottom pb-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="fw-bold mb-0 text-primary">Success Stories</h2>
+            <a href="/success-stories" class="btn btn-outline-primary rounded-pill btn-sm d-none d-md-inline-block">Read All Stories</a>
+        </div>
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4">
+                    <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=600&q=80" class="card-img-top object-fit-cover" alt="Family with dog" style="height: 200px;">
+                    <div class="card-body">
+                        <h5 class="fw-bold">The Raman Family</h5>
+                        <p class="small text-muted mb-3"><i class="fa-solid fa-location-dot"></i> Velachery</p>
+                        <p class="text-muted small">"We adopted an Indie puppy named Coco. She has filled our home with so much energy and joy!"</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80" class="card-img-top object-fit-cover" alt="Couple with Labrador" style="height: 200px;">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Arjun & Sneha</h5>
+                        <p class="small text-muted mb-3"><i class="fa-solid fa-location-dot"></i> OMR</p>
+                        <p class="text-muted small">"Adopting an 8-year-old Labrador was the best decision. Senior dogs have so much love left to give."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4">
+                    <img src="/static/images/divya_kitten_1784215899081.jpg" class="card-img-top object-fit-cover" alt="Student with kitten" style="height: 200px;">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Divya</h5>
+                        <p class="small text-muted mb-3"><i class="fa-solid fa-location-dot"></i> Adyar</p>
+                        <p class="text-muted small">"As a college student, fostering kittens was perfect. But I ended up adopting my second foster!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4 d-md-none">
+            <a href="/success-stories" class="btn btn-outline-primary rounded-pill w-100">Read All Stories</a>
+        </div>
+    </section>
+
+    <!-- 4. FAQ Section -->
+    <section>
+        <h2 class="fw-bold mb-4 text-primary text-center">Frequently Asked Questions</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="accordion" id="faqAccordion">
+                    
+                    <!-- Question 1 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                How much does adoption cost?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Most adoption drives run by NGOs in Chennai are free, though donations are highly encouraged. Some organizations may charge a nominal fee (₹500 - ₹2000) to cover initial vaccination and deworming costs.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Can apartment residents adopt?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes. The Animal Welfare Board of India (AWBI) clearly states that Resident Welfare Associations (RWAs) cannot ban pets. However, you must be a responsible pet owner—clean up after your pet and ensure they are adequately exercised.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                What vaccinations are required?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Dogs need DHLPPi (Distemper, Hepatitis, Leptospirosis, Parvovirus, Parainfluenza) and Rabies vaccines. Cats require FVRCP and Rabies. Annual boosters are mandatory.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Can I adopt if I already have a dog?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Absolutely. Rescue centers usually request a "meet and greet" between your current dog and the potential new pet to ensure their temperaments match before finalizing the adoption.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                How long is the adoption process?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                It typically takes 2 to 7 days. This includes a phone interview, filling out the application form, and a potential house check by a volunteer to ensure the environment is safe.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                Can I volunteer only on weekends?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes! Most rescue centers like BMAD and Blue Cross rely heavily on weekend volunteers to walk dogs, socialize puppies, and assist during adoption drives.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                                What if I travel frequently?
+                            </button>
+                        </h2>
+                        <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                If you travel frequently, adopting might not be fair to the pet. Consider fostering short-term instead. If you must travel, Chennai has several reputable pet boarding facilities.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                                Why should I adopt an Indie dog?
+                            </button>
+                        </h2>
+                        <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Indian street dogs (Indies) are naturally adapted to the local climate. They possess strong immune systems, are highly intelligent, low-maintenance, and incredibly resilient.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 9 -->
+                    <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                                Is spaying/neutering mandatory?
+                            </button>
+                        </h2>
+                        <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes. All responsible rescue centers mandate spaying (females) or neutering (males). If you adopt a puppy, you sign an agreement to have the procedure done once they reach the appropriate age.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 10 -->
+                    <div class="accordion-item border-0 shadow-sm rounded-4 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                                Can I return the pet if things don't work out?
+                            </button>
+                        </h2>
+                        <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                We ask that you give the pet at least 3-4 weeks to decompress. However, if it absolutely does not work out, the pet MUST be returned to the rescue center. Never abandon an adopted pet.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

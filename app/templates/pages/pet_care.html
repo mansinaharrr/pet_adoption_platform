@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Pet Care Guide - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/resources" class="text-decoration-none">Resources</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Pet Care Guide</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+            <h1 class="display-5 fw-bold text-primary mb-3">Complete Chennai Pet Care Guide</h1>
+            <p class="lead text-muted">Essential advice for raising a healthy, happy dog or cat in our city's unique climate.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Summer Care -->
+            <section class="mb-5 bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="text-primary fs-2"><i class="fa-solid fa-sun"></i></div>
+                    <h2 class="fw-bold mb-0">Summer Care in Chennai</h2>
+                </div>
+                <p class="text-muted">Chennai summers can be brutal for pets, especially for heavy-coated breeds like Golden Retrievers and Persians.</p>
+                <ul class="text-muted">
+                    <li class="mb-2"><strong>Hydration:</strong> Keep multiple bowls of fresh, cool water around the house. Drop an ice cube in occasionally.</li>
+                    <li class="mb-2"><strong>Walk Times:</strong> Only walk your dog before 7:30 AM and after 6:30 PM. The tar roads retain heat and will severely burn paw pads.</li>
+                    <li class="mb-2"><strong>Cooling Zones:</strong> Allow your pet access to cool tile floors or keep a fan/AC running in the room they occupy.</li>
+                </ul>
+            </section>
+
+            <!-- Monsoon Care -->
+            <section class="mb-5 bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="text-primary fs-2"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                    <h2 class="fw-bold mb-0">Monsoon Care</h2>
+                </div>
+                <p class="text-muted">During the monsoon, humidity spikes, bringing a host of skin and tick issues.</p>
+                <ul class="text-muted">
+                    <li class="mb-2"><strong>Dry Paws:</strong> Thoroughly dry your pet's paws and coat after every walk. Moisture trapped between toes leads to fungal infections.</li>
+                    <li class="mb-2"><strong>Indoor Exercise:</strong> On days of heavy flooding, engage in indoor mental stimulation games rather than forcing a walk.</li>
+                    <li class="mb-2"><strong>Boiled Water:</strong> To avoid waterborne diseases, provide boiled and cooled water.</li>
+                </ul>
+            </section>
+
+            <!-- Tick Prevention -->
+            <section class="mb-5 bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="text-primary fs-2"><i class="fa-solid fa-bug"></i></div>
+                    <h2 class="fw-bold mb-0">Tick & Flea Prevention</h2>
+                </div>
+                <p class="text-muted">Tick fever (Ehrlichiosis) is extremely common in Chennai.</p>
+                <ul class="text-muted">
+                    <li class="mb-2"><strong>Spot-on Treatments:</strong> Apply vet-recommended spot-on treatments monthly.</li>
+                    <li class="mb-2"><strong>Post-walk Checks:</strong> Inspect your dog's ears, armpits, and between their toes after visiting parks.</li>
+                    <li class="mb-2"><strong>Yard Maintenance:</strong> If you have a garden, keep the grass short.</li>
+                </ul>
+            </section>
+
+            <!-- Vaccination Schedule -->
+            <section class="mb-5 bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="text-primary fs-2"><i class="fa-solid fa-syringe"></i></div>
+                    <h2 class="fw-bold mb-0">Recommended Vaccination Schedule</h2>
+                </div>
+                <p class="text-muted">Consult your veterinarian for a precise schedule, but standard protocols apply:</p>
+                <h5 class="fw-bold mt-4 mb-2">Dogs</h5>
+                <ul class="text-muted">
+                    <li class="mb-1">6-8 weeks: DHLPPi (Distemper, Hepatitis, Leptospirosis, Parvo, Parainfluenza)</li>
+                    <li class="mb-1">10-12 weeks: DHLPPi booster & Rabies</li>
+                    <li class="mb-1">14-16 weeks: Final boosters</li>
+                    <li class="mb-1">Annually: DHLPPi & Rabies Boosters</li>
+                </ul>
+                <h5 class="fw-bold mt-4 mb-2">Cats</h5>
+                <ul class="text-muted">
+                    <li class="mb-1">6-8 weeks: FVRCP (Feline Viral Rhinotracheitis, Calicivirus, Panleukopenia)</li>
+                    <li class="mb-1">10-12 weeks: FVRCP booster & Rabies</li>
+                    <li class="mb-1">Annually: FVRCP & Rabies Boosters</li>
+                </ul>
+            </section>
+
+            <!-- Foods to Avoid -->
+            <section class="mb-5 bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="text-danger fs-2"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h2 class="fw-bold mb-0">Foods to Strictly Avoid</h2>
+                </div>
+                <p class="text-muted">Never feed your pet the following common household items:</p>
+                <div class="row gy-2 text-muted">
+                    <div class="col-md-6">
+                        <ul>
+                            <li>Chocolate (highly toxic)</li>
+                            <li>Grapes & Raisins (causes kidney failure)</li>
+                            <li>Onions & Garlic</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul>
+                            <li>Xylitol (artificial sweetener)</li>
+                            <li>Cooked bones (they splinter)</li>
+                            <li>Excessive dairy (most pets are lactose intolerant)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Numbers -->
+            <section class="bg-danger bg-opacity-10 p-4 p-md-5 rounded-4 border border-danger border-opacity-25">
+                <div class="d-flex align-items-center gap-3 mb-4 text-danger">
+                    <div class="fs-2"><i class="fa-solid fa-phone-volume"></i></div>
+                    <h2 class="fw-bold mb-0">Emergency Contacts</h2>
+                </div>
+                <p class="text-danger">Keep these numbers saved in case of an animal medical emergency in Chennai.</p>
+                <div class="row gy-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <h6 class="fw-bold text-dark mb-1">Blue Cross Ambulance (Guindy)</h6>
+                            <p class="mb-0 fw-bold text-primary">044-22362846</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <h6 class="fw-bold text-dark mb-1">BMAD Rescue (Besant Nagar)</h6>
+                            <p class="mb-0 fw-bold text-primary">9876543211</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <h6 class="fw-bold text-dark mb-1">PFA Rescue Line (Red Hills)</h6>
+                            <p class="mb-0 fw-bold text-primary">9876543212</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

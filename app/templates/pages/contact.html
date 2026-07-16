@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">Contact Us</h1>
+        <p class="text-muted lead mx-auto" style="max-width: 600px;">
+            Have a question about adoption? Want to volunteer? We are here to help.
+        </p>
+    </div>
+
+    <div class="row gy-5">
+        <!-- Contact Details -->
+        <div class="col-lg-5 pe-lg-5">
+            <h3 class="fw-bold mb-4">Get in Touch</h3>
+            
+            <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="text-primary fs-4 mt-1"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-1">Office Location</h6>
+                    <p class="text-muted mb-0">PawsHome Headquarters<br>15, 2nd Main Road, Adyar<br>Chennai, Tamil Nadu 600020</p>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="text-primary fs-4 mt-1"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-1">Email Us</h6>
+                    <p class="text-muted mb-0"><a href="mailto:support@pawsandhearts.in" class="text-decoration-none">support@pawsandhearts.in</a></p>
+                </div>
+            </div>
+            
+            <div class="d-flex align-items-start gap-3 mb-4">
+                <div class="text-primary fs-4 mt-1"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-1">Phone (General Enquiries)</h6>
+                    <p class="text-muted mb-0">+91 44 2445 XXXX</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3 mb-5">
+                <div class="text-primary fs-4 mt-1"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-1">Business Hours</h6>
+                    <p class="text-muted mb-0">Mon-Sat: 10:00 AM - 6:00 PM<br>Sunday: Closed</p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-danger bg-opacity-10 border border-danger border-opacity-25 rounded-4">
+                <h5 class="fw-bold text-danger mb-2"><i class="fa-solid fa-truck-medical me-2"></i> Emergency Rescue</h5>
+                <p class="small text-danger mb-3">If you have found an injured animal in Chennai, please contact local authorities immediately.</p>
+                <ul class="list-unstyled small text-danger fw-bold mb-0">
+                    <li>Blue Cross Ambulance: 044-22362846</li>
+                    <li>BMAD Rescue: 9876543211</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                <h4 class="fw-bold mb-4">Send us a Message</h4>
+                <form action="#" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted">Full Name</label>
+                            <input type="text" class="form-control bg-light border-0" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted">Email Address</label>
+                            <input type="email" class="form-control bg-light border-0" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-muted">Subject</label>
+                            <select class="form-select bg-light border-0" required>
+                                <option value="" selected disabled>Select an enquiry type</option>
+                                <option value="adoption">Adoption Enquiry</option>
+                                <option value="volunteer">Volunteer Enquiry</option>
+                                <option value="donation">Donations & Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-muted">Message</label>
+                            <textarea class="form-control bg-light border-0" rows="5" required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold">Send Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Map Embed -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="rounded-4 overflow-hidden shadow-sm" style="height: 400px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d3887.422119934444!2d80.25301821535492!3d13.00874139083163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267ed15c21515%3A0x6b6a0bb6c8109d94!2sAdyar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1689100000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

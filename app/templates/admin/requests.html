@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}Adoption Requests{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white border-bottom py-3">
+        <h5 class="fw-bold mb-0">Adoption Requests</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Pet</th>
+                        <th>Applicant</th>
+                        <th>Date</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th class="pe-4 text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in requests %}
+                    <tr>
+                        <td class="ps-4 fw-500">
+                            <a href="/pets/{{ req.pet.id }}" target="_blank" class="text-decoration-none">{{ req.pet.name }}</a>
+                        </td>
+                        <td>{{ req.user.first_name }} {{ req.user.last_name }}<br><small class="text-muted">{{ req.user.email }}</small></td>
+                        <td>{{ req.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            {% if req.message %}
+                            <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none" data-bs-toggle="popover" data-bs-trigger="focus" title="Message" data-bs-content="{{ req.message }}">
+                                View Message
+                            </button>
+                            {% else %}
+                            <span class="text-muted small">No message</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if req.status == 'approved' %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif req.status == 'rejected' %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td class="pe-4 text-end">
+                            {% if req.status == 'pending' %}
+                            <div class="d-flex justify-content-end gap-2">
+                                <form action="/admin/requests/{{ req.id }}/status" method="POST" class="d-inline">
+                                    <input type="hidden" name="status_val" value="approved">
+                                    <button type="submit" class="btn btn-sm btn-success rounded-pill"><i class="fa-solid fa-check"></i></button>
+                                </form>
+                                <form action="/admin/requests/{{ req.id }}/status" method="POST" class="d-inline">
+                                    <input type="hidden" name="status_val" value="rejected">
+                                    <button type="submit" class="btn btn-sm btn-danger rounded-pill"><i class="fa-solid fa-xmark"></i></button>
+                                </form>
+                            </div>
+                            {% else %}
+                            <span class="text-muted small">Processed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">No adoption requests found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl)
+        })
+    });
+</script>
+{% endblock %}

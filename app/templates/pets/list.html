@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Available Pets - PawsHome{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 100px; z-index: 1;">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold mb-4">Filter Pets</h5>
+                    <form action="/pets" method="GET">
+                        <!-- Retain search query if present -->
+                        {% if filters.q %}
+                        <input type="hidden" name="q" value="{{ filters.q }}">
+                        {% endif %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Species</label>
+                            <select class="form-select" name="species">
+                                <option value="">All Species</option>
+                                <option value="Dog" {% if filters.species == 'Dog' %}selected{% endif %}>Dogs</option>
+                                <option value="Cat" {% if filters.species == 'Cat' %}selected{% endif %}>Cats</option>
+                                <option value="Other" {% if filters.species == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" name="gender">
+                                <option value="">Any</option>
+                                <option value="Male" {% if filters.gender == 'Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if filters.gender == 'Female' %}selected{% endif %}>Female</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Size</label>
+                            <select class="form-select" name="size">
+                                <option value="">Any</option>
+                                <option value="Small" {% if filters.size == 'Small' %}selected{% endif %}>Small</option>
+                                <option value="Medium" {% if filters.size == 'Medium' %}selected{% endif %}>Medium</option>
+                                <option value="Large" {% if filters.size == 'Large' %}selected{% endif %}>Large</option>
+                            </select>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="goodWithChildren" name="good_with_children" value="true" {% if filters.good_with_children %}checked{% endif %}>
+                            <label class="form-check-label" for="goodWithChildren">Good with Children</label>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="goodWithDogs" name="good_with_dogs" value="true" {% if filters.good_with_dogs %}checked{% endif %}>
+                            <label class="form-check-label" for="goodWithDogs">Good with Dogs</label>
+                        </div>
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="goodWithCats" name="good_with_cats" value="true" {% if filters.good_with_cats %}checked{% endif %}>
+                            <label class="form-check-label" for="goodWithCats">Good with Cats</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                        <a href="/pets" class="btn btn-outline-secondary w-100 mt-2">Clear Filters</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content (Pet Grid) -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0">Available Pets ({{ pets|length }})</h4>
+                {% if filters.q %}
+                <span class="text-muted">Showing results for "{{ filters.q }}"</span>
+                {% endif %}
+            </div>
+            
+            <div class="row gy-4">
+                {% for pet in pets %}
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        {% if pet.image %}
+                            <img src="{{ pet.image }}" class="card-img-top" alt="{{ pet.name }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/400x300?text={{ pet.name }}" class="card-img-top" alt="Placeholder">
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="card-title mb-0 fw-bold">{{ pet.name }}</h5>
+                                <span class="badge bg-secondary text-white">{{ pet.species }}</span>
+                            </div>
+                            <p class="text-muted small mb-3">
+                                <i class="fa-solid fa-location-dot me-1"></i> {{ pet.rescue_center.name if pet.rescue_center else 'Unknown' }}
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="badge bg-light text-dark border">{{ pet.breed or 'Mixed' }}</span>
+                                <span class="badge bg-light text-dark border">{{ pet.age }} yrs</span>
+                                <span class="badge bg-light text-dark border">{{ pet.gender }}</span>
+                            </div>
+                            <a href="/pets/{{ pet.id }}" class="btn btn-outline-primary w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center py-5">
+                    <i class="fa-solid fa-magnifying-glass fs-1 text-muted mb-3"></i>
+                    <h5 class="fw-bold">No pets found</h5>
+                    <p class="text-muted">Try adjusting your filters or search query.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

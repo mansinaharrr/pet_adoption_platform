@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+
+{% block title %}PawsHome - PawsHome{% endblock %}
+
+{% block content %}
+<!-- 1. HERO SECTION -->
+<section class="py-5 bg-white border-bottom">
+    <div class="container py-lg-4">
+        <div class="row align-items-center gy-5">
+            <!-- Left Content -->
+            <div class="col-lg-6 pe-lg-5">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill tracking-wide">Available Today</span>
+                    <span class="text-uppercase text-muted fw-bold small tracking-wide d-block">PawsHome</span>
+                </div>
+                <h1 class="display-4 fw-bold mb-4" style="color: #1a1f36; line-height: 1.15;">
+                    Give them a second chance.<br>Find your best friend.
+                </h1>
+                <p class="lead text-muted mb-5 pe-lg-4" style="font-size: 1.15rem;">
+                    We connect loving families in Chennai with pets in need of a forever home. Browse our network of local rescue centers and find your perfect companion today.
+                </p>
+                
+                <!-- Search Component -->
+                <div class="bg-light p-3 rounded-4 mb-4 border shadow-sm">
+                    <form action="/pets" method="GET" class="row g-2 align-items-center">
+                        <div class="col-md-4">
+                            <select name="species" class="form-select border-0 bg-transparent shadow-none" aria-label="Species">
+                                <option value="" selected>Any Species</option>
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 border-start px-3">
+                            <select name="age" class="form-select border-0 bg-transparent shadow-none" aria-label="Age">
+                                <option value="" selected>Any Age</option>
+                                <option value="puppy">Baby / Puppy</option>
+                                <option value="young">Young</option>
+                                <option value="adult">Adult</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold">Find a Pet</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="d-flex flex-wrap align-items-center gap-4 text-muted small mt-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-star text-warning"></i> 4.9 Average Rating
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-shield-cat text-primary"></i> Verified Rescues
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-heart-pulse text-danger"></i> Medical Screened
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Content -->
+            <div class="col-lg-6 position-relative">
+                <div class="row g-3">
+                    <div class="col-6 mt-5">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Indie_Dog.jpg" class="img-fluid rounded-4 shadow" alt="Happy Indian dog" style="height: 250px; object-fit: cover;">
+                    </div>
+                    <div class="col-6">
+                        <img src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?auto=format&fit=crop&q=80&w=600" class="img-fluid rounded-4 shadow mb-3" alt="Adopted kitten">
+                        <div class="bg-primary text-white p-4 rounded-4 shadow border border-primary-subtle">
+                            <h4 class="fw-bold mb-1 text-white">Meet Raja</h4>
+                            <p class="small mb-3 text-white-50">Pet of the Week</p>
+                            <a href="/pets" class="btn btn-light btn-sm rounded-pill fw-bold text-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SOCIAL PROOF (Stats Row) -->
+<section class="py-4 bg-light border-bottom">
+    <div class="container">
+        <div class="row text-center gy-3">
+            <div class="col-6 col-md-3 border-end-md">
+                <div class="d-flex flex-column align-items-center">
+                    <h3 class="fw-bold mb-0 text-primary text-accent-color" style="color: var(--accent-color) !important;">2,500+</h3>
+                    <p class="text-muted small mb-0">Successful Adoptions</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 border-end-md">
+                <div class="d-flex flex-column align-items-center">
+                    <h3 class="fw-bold mb-0 text-primary text-accent-color" style="color: var(--accent-color) !important;">4.9</h3>
+                    <p class="text-muted small mb-0">Average Satisfaction</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 border-end-md">
+                <div class="d-flex flex-column align-items-center">
+                    <h3 class="fw-bold mb-0 text-primary text-accent-color" style="color: var(--accent-color) !important;">50+</h3>
+                    <p class="text-muted small mb-0">Rescue Partners</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex flex-column align-items-center">
+                    <h3 class="fw-bold mb-0 text-primary text-accent-color" style="color: var(--accent-color) !important;">300+</h3>
+                    <p class="text-muted small mb-0">Pets Available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. HOW IT WORKS (Timeline) -->
+<section class="py-5 bg-white">
+    <div class="container py-4 text-center">
+        <h2 class="fw-bold mb-5">Your Journey to Adoption</h2>
+        <div class="row position-relative">
+            <!-- Timeline Line -->
+            <div class="position-absolute top-50 start-50 translate-middle w-75 border-top border-2 border-primary opacity-25 d-none d-md-block" style="z-index: 0;"></div>
+            
+            <div class="col-md-3 position-relative mb-4 mb-md-0" style="z-index: 1;">
+                <div class="bg-white border border-primary border-2 rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm mb-3 text-primary" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h6 class="fw-bold">Browse Pets</h6>
+                <p class="text-muted small mb-0">Find a pet that matches your lifestyle.</p>
+            </div>
+            <div class="col-md-3 position-relative mb-4 mb-md-0" style="z-index: 1;">
+                <div class="bg-white border border-primary border-2 rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm mb-3 text-primary" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+                <h6 class="fw-bold">Submit Application</h6>
+                <p class="text-muted small mb-0">Fill out a simple adoption form.</p>
+            </div>
+            <div class="col-md-3 position-relative mb-4 mb-md-0" style="z-index: 1;">
+                <div class="bg-white border border-primary border-2 rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm mb-3 text-primary" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <h6 class="fw-bold">Meet the Center</h6>
+                <p class="text-muted small mb-0">Visit the rescue to meet your pet.</p>
+            </div>
+            <div class="col-md-3 position-relative" style="z-index: 1;">
+                <div class="bg-primary rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm mb-3 text-white" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-house-chimney-heart"></i>
+                </div>
+                <h6 class="fw-bold">Take Them Home</h6>
+                <p class="text-muted small mb-0">Welcome your new best friend.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. FEATURED PETS -->
+<section class="py-5 bg-light border-top border-bottom">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-2">Featured Pets</h2>
+                <p class="text-muted mb-0">Meet animals currently looking for a forever home.</p>
+            </div>
+            <a href="/pets" class="btn btn-link text-primary text-decoration-none fw-bold d-none d-sm-inline-block">View all &rarr;</a>
+        </div>
+        
+        <div class="row gy-4 mb-4">
+            {% for pet in featured_pets %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-card">
+                    {% if pet.image %}
+                        <img src="{{ pet.image }}" class="card-img-top" alt="{{ pet.name }}" style="height: 250px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-light d-flex justify-content-center align-items-center" style="height: 250px;">
+                            <i class="fa-solid fa-paw fs-1 text-muted opacity-25"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0 fw-bold fs-4">{{ pet.name }}</h5>
+                            <span class="badge bg-light text-dark border">{{ pet.species }}</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            <i class="fa-solid fa-location-dot me-1 text-primary"></i> {{ pet.rescue_center.name if pet.rescue_center else 'Unknown Center' }}
+                        </p>
+                        <div class="d-flex gap-2 mb-4">
+                            <span class="bg-light text-muted px-2 py-1 rounded small">{{ pet.breed or 'Mixed' }}</span>
+                            <span class="bg-light text-muted px-2 py-1 rounded small">{{ pet.age }} yrs</span>
+                            <span class="bg-light text-muted px-2 py-1 rounded small">{{ pet.gender }}</span>
+                        </div>
+                        <a href="/pets/{{ pet.id }}" class="btn btn-outline-primary w-100 rounded-pill">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="/pets" class="btn btn-outline-primary rounded-pill px-5">See more available pets</a>
+        </div>
+    </div>
+</section>
+
+<!-- 5. FEATURED RESCUE CENTER (Highlight) -->
+{% if featured_center %}
+<section class="py-5 bg-primary text-white">
+    <div class="container py-4">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-5 order-lg-2">
+                <span class="text-uppercase text-white-50 fw-bold small tracking-wide d-block mb-3">Featured Partner</span>
+                <h2 class="display-5 fw-bold mb-4 text-white">{{ featured_center.name }}</h2>
+                <p class="lead text-white-50 mb-4">{{ featured_center.description or 'Dedicated to rescuing and rehabilitating stray animals and finding them loving homes.' }}</p>
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <i class="fa-solid fa-location-dot fs-4"></i>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Location</h6>
+                        <p class="text-white-50 small mb-0">{{ featured_center.city }}, {{ featured_center.state }}</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3 mb-5">
+                    <i class="fa-solid fa-paw fs-4"></i>
+                    <div>
+                        <h6 class="mb-0 fw-bold">Available Pets</h6>
+                        <p class="text-white-50 small mb-0">{{ featured_center.pets|length }} animals waiting</p>
+                    </div>
+                </div>
+                <a href="/rescue-centers/{{ featured_center.id }}" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-primary">Meet Their Pets</a>
+            </div>
+            <div class="col-lg-6 offset-lg-1 order-lg-1">
+                {% if featured_center.image %}
+                    <img src="{{ featured_center.image }}" alt="{{ featured_center.name }}" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit: cover; height: 500px;">
+                {% else %}
+                    <div class="bg-white bg-opacity-10 rounded-4 d-flex justify-content-center align-items-center" style="height: 500px;">
+                        <i class="fa-solid fa-house-chimney-medical fs-1 text-white-50"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 6. LATEST ARRIVALS (Horizontal Cards) -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <h3 class="fw-bold mb-4">Recently Added Pets</h3>
+        <div class="row gy-4">
+            {% for pet in recent_pets %}
+            <div class="col-lg-6">
+                <div class="card border border-light shadow-sm hover-card h-100">
+                    <div class="row g-0 h-100 align-items-center">
+                        <div class="col-4 col-sm-3 h-100">
+                            {% if pet.image %}
+                                <img src="{{ pet.image }}" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="{{ pet.name }}" style="min-height: 120px; max-height: 140px;">
+                            {% else %}
+                                <div class="bg-light h-100 d-flex justify-content-center align-items-center rounded-start" style="min-height: 120px;">
+                                    <i class="fa-solid fa-paw text-muted opacity-50"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="fw-bold mb-1">{{ pet.name }}</h5>
+                                    <span class="text-muted small">{{ pet.created_at.strftime('%b %d') if pet.created_at else 'Today' }}</span>
+                                </div>
+                                <p class="text-muted small mb-2">{{ pet.breed or 'Mixed' }} &bull; {{ pet.age }} yrs &bull; {{ pet.gender }}</p>
+                                <a href="/pets/{{ pet.id }}" class="text-primary text-decoration-none fw-bold small">View Profile <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.8em;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 7. WHY ADOPT -->
+<section class="py-5 bg-light border-top">
+    <div class="container py-4">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-5">
+                <div>
+                    <h2 class="fw-bold mb-4">Why Adopt a Pet?</h2>
+                    <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
+                        <li class="d-flex align-items-start gap-3">
+                            <div class="text-primary mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Save a Life</h6>
+                                <p class="text-muted small mb-0">By adopting, you give a deserving animal a second chance at a happy life in a loving home.</p>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <div class="text-primary mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Make Room for More</h6>
+                                <p class="text-muted small mb-0">When you adopt, you free up space at the rescue center, allowing them to save another pet.</p>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <div class="text-primary mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Cost Effective</h6>
+                                <p class="text-muted small mb-0">Adoption fees are typically lower than buying from a breeder, and pets usually come vaccinated.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Indog_Pune_Stray.jpg" alt="Happy adopted Indie dog" class="img-fluid rounded-4 shadow-sm w-100 mb-4" style="height: 450px; object-fit: cover;">
+                <div class="border-start border-4 border-primary ps-4">
+                    <p class="fst-italic text-muted mb-2">"Adopting changed our lives. It's the most rewarding experience knowing you've saved a street dog."</p>
+                    <p class="fw-bold small mb-0 text-primary">— The Sharma Family, Velachery</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. SUCCESS STORIES -->
+<section class="py-5 bg-white border-top">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-4 text-center">Success Stories</h2>
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <div class="card h-100 border rounded-4 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <i class="fa-solid fa-quote-left fs-2 text-primary opacity-50"></i>
+                            <span class="text-muted small">Oct 2025</span>
+                        </div>
+                        <p class="fst-italic text-muted mb-4">"Adopting Max was the best decision we ever made. The process was smooth, and the staff at BMAD were incredibly helpful in matching us with the perfect dog."</p>
+                        <div class="d-flex align-items-center gap-3 mt-auto">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" class="rounded-circle" width="50" height="50" alt="Karthik">
+                            <div>
+                                <h6 class="fw-bold mb-0">Karthik R.</h6>
+                                <p class="small text-muted mb-0">Adyar &bull; Adopted Max</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border rounded-4 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <i class="fa-solid fa-quote-left fs-2 text-primary opacity-50"></i>
+                            <span class="text-muted small">Nov 2025</span>
+                        </div>
+                        <p class="fst-italic text-muted mb-4">"After losing our cat, we weren't sure if we were ready. But when we met Luna at the Blue Cross, it was love at first sight. She's brought so much joy back into our home."</p>
+                        <div class="d-flex align-items-center gap-3 mt-auto">
+                            <img src="/static/images/priya_avatar_1784215911200.jpg" class="rounded-circle object-fit-cover" width="50" height="50" alt="Priya">
+                            <div>
+                                <h6 class="fw-bold mb-0">Priya S.</h6>
+                                <p class="small text-muted mb-0">T Nagar &bull; Adopted Luna</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border rounded-4 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <i class="fa-solid fa-quote-left fs-2 text-primary opacity-50"></i>
+                            <span class="text-muted small">Jan 2026</span>
+                        </div>
+                        <p class="fst-italic text-muted mb-4">"We were looking for a companion for our elderly mother. Daisy has been the perfect addition to her life, providing companionship every single day in our apartment."</p>
+                        <div class="d-flex align-items-center gap-3 mt-auto">
+                            <img src="/static/images/aditi_avatar_1784215922195.jpg" class="rounded-circle object-fit-cover" width="50" height="50" alt="Aditi">
+                            <div>
+                                <h6 class="fw-bold mb-0">Aditi K.</h6>
+                                <p class="small text-muted mb-0">OMR &bull; Adopted Daisy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. NEWS / EVENTS -->
+<section class="py-5 bg-light border-top border-bottom">
+    <div class="container py-4">
+        <h3 class="fw-bold mb-4">Upcoming Community Events</h3>
+        <div class="row gy-3">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-3 p-3 bg-white border rounded-4 shadow-sm hover-card">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded p-3 text-center" style="min-width: 60px;">
+                        <span class="d-block fw-bold fs-5 lh-1">15</span>
+                        <span class="d-block small text-uppercase">Aug</span>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Sunday Adoption Drive</h6>
+                        <p class="text-muted small mb-0">Besant Nagar Beach, Chennai</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-3 p-3 bg-white border rounded-4 shadow-sm hover-card">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded p-3 text-center" style="min-width: 60px;">
+                        <span class="d-block fw-bold fs-5 lh-1">22</span>
+                        <span class="d-block small text-uppercase">Aug</span>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Animal Awareness Walk</h6>
+                        <p class="text-muted small mb-0">Marina Beach</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-3 p-3 bg-white border rounded-4 shadow-sm hover-card">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded p-3 text-center" style="min-width: 60px;">
+                        <span class="d-block fw-bold fs-5 lh-1">05</span>
+                        <span class="d-block small text-uppercase">Sep</span>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Pet Health Camp</h6>
+                        <p class="text-muted small mb-0">Anna Nagar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. FOOTER CTA -->
+<section class="py-5 bg-primary text-white text-center">
+    <div class="container py-5">
+        <h2 class="display-5 fw-bold mb-3 text-white">Ready to find your new best friend?</h2>
+        <p class="lead text-white-50 mb-5">Join thousands of happy families and start your adoption journey today.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="/pets" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-primary">Browse Pets</a>
+            <a href="/rescue-centers" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold">Find Rescue Centers</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
